@@ -249,7 +249,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--fg); d
 .rootscreens { margin: 14px 0 0; }
 .screens.home { margin-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 226px)); }
 .screens.home .scr { width: auto; }
-.tag.new, .tag.rx540 { background: var(--remote-bg); color: var(--remote); }
+.tag.new { background: var(--remote-bg); color: var(--remote); }
 .tag.cond { white-space: normal; line-height: 1.3; }
 /* RX phone screenshots in a phone bezel */
 .shot { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -298,7 +298,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--fg); d
   - Change a firmware number: meta.txFw / meta.rxFw
   - Add a menu item: add { name, values:[...], desc } to a branch's items
   - Nest a submenu: give an item a "children" array
-  - Tag an item: tag: 'rev-d' | 'planned' | 'phone' | 'new' | 'rx540'
+  - Tag an item: tag: 'rev-d' | 'planned' | 'phone' | 'new'
   - Show real OLED screens: screens: [['<bitmap id>', 'caption'], ...] on the menu,
     a branch or an item. Bitmap ids are the keys of window.VILKAS_OLED (bottom of the page),
     exported from the firmware renders in Claude outputs/menu_renders (render_menus.py).
@@ -539,7 +539,6 @@ window.VILKAS = {
     sources: [
       { name: 'VILKAS-TX remote', kind: 'link', tag: 'link', lines: ['ESP-NOW, 2.4 GHz, no router', '100 control packets per second', 'Channels 1 / 5 / 9 / 13, automatic reconnect', 'Bound to one remote by MAC address', 'Telemetry flows back to the remote'] },
       { name: 'Phone', kind: 'phone', tag: 'phone', lines: ['Browser over the robot own Wi-Fi, no app', 'Network VILKAS-<name>, http://4.3.2.1', 'Needs RX firmware 4.30 or newer'] },
-      { name: 'ELRS remote', kind: 'link', tag: 'rx540', lines: ['Any ExpressLRS remote through an ELRS receiver', 'CRSF 420000 baud on the ESP_RX / ESP_TX pads (GPIO20 / 21)', 'CH1 turn, CH2 drive, CH3 weapon, CH5 arm, CH6 2nd weapon', 'Turn on: Advanced settings > ELRS receiver (robot becomes ELRS-only)', 'Battery voltage sent back to the ELRS remote'] },
       { name: 'Battery', kind: 'power', lines: ['2S to 4S LiPo / LiHV', 'Logic buck SY8120, 3.3 V, 18 V abs. max input'] }
     ],
     board: {
@@ -547,7 +546,6 @@ window.VILKAS = {
       blocks: [
         ['ESP32-C3-MINI-1', 'RISC-V MCU with on-module Wi-Fi / BLE antenna'],
         ['Battery sense', 'GPIO0, 100 k / 10 k divider (x11), factory-calibrated, fine-tuned with Volt Cal. Read correctly from RX 5.41'],
-        ['UART pads', 'ESP_RX GPIO20 / ESP_TX GPIO21. ELRS receiver input (CRSF), RX 5.40+. Receiver needs its own 5 V'],
         ['BIND button', 'GPIO1. Pairing, Wi-Fi mode, ESC calibration entry'],
         ['Status and power LED', 'Red status LED, yellow power LED'],
         ['Native USB', 'GPIO18 / GPIO19. Flash through the programming board'],
@@ -693,7 +691,7 @@ window.VILKAS_SHOTS = {
     }
     return n;
   }
-  var TAGS = { 'rev-d': 'Rev D', planned: 'Planned', phone: 'Phone mode', robot: 'Robot', remote: 'Remote', link: 'Link', 'new': 'New in TX 5.46', rx540: 'RX 5.40+' };
+  var TAGS = { 'rev-d': 'Rev D', planned: 'Planned', phone: 'Phone mode', robot: 'Robot', remote: 'Remote', link: 'Link', 'new': 'New in TX 5.46' };
 
   /* ---------- OLED screens ---------- */
   var OLED = window.VILKAS_OLED || {};
