@@ -620,6 +620,19 @@
     .toast.success{ border-left:3px solid var(--good); }
     .toast.error{ border-left:3px solid var(--bad); }
     .toast.info{ border-left:3px solid var(--accent); }
+    .toast.multiline{ white-space:pre; font-family:var(--mono); font-size:12px; line-height:1.7; }
+    .toast .toast-action{
+      margin-left:auto;
+      background:none;
+      border:1px solid var(--accent);
+      color:var(--accent);
+      border-radius:5px;
+      padding:3px 10px;
+      font:inherit;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .toast .toast-action:hover{ background:var(--accent); color:var(--bg); }
 
     /* Settings modal */
     .modal-overlay{
@@ -647,6 +660,76 @@
     .modal p.hint{ margin:0; font-size:12.5px; color:var(--text-faint); line-height:1.5; }
     .modal .field input{ width:100%; }
     .modal-actions{ display:flex; justify-content:flex-end; gap:10px; }
+    .modal{ max-height:calc(100vh - 40px); overflow-y:auto; }
+    .modal hr{ border:none; border-top:1px solid var(--line); margin:2px 0; width:100%; }
+    .modal h4{ margin:0; font-size:13px; display:flex; justify-content:space-between; align-items:center; }
+
+    /* Help modal */
+    .modal.modal-wide{ max-width:760px; }
+    .modal-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .help-tabs{ display:flex; gap:6px; border-bottom:1px solid var(--line); }
+    .help-tabs button{
+      background:none; border:none; border-bottom:2px solid transparent;
+      color:var(--text-dim); font:inherit; font-size:13px; font-weight:600;
+      padding:8px 12px; margin-bottom:-1px; cursor:pointer;
+    }
+    .help-tabs button.active{ color:var(--accent); border-bottom-color:var(--accent); }
+    .help-pane{ display:flex; flex-direction:column; gap:14px; font-size:13px; line-height:1.55; color:var(--text-dim); }
+    .help-pane h4{ color:var(--text); }
+    .help-pane ul, .help-pane ol{ margin:0; padding-left:20px; display:flex; flex-direction:column; gap:5px; }
+    .help-pane strong{ color:var(--text); }
+    .help-pane code{ font-family:var(--mono); font-size:12px; background:var(--bg-elev-2); border:1px solid var(--line-soft); border-radius:4px; padding:0 4px; color:var(--text); }
+    .help-pane a{ color:var(--accent); }
+    kbd{
+      font-family:var(--mono); font-size:11.5px; color:var(--text);
+      background:var(--bg-elev-2); border:1px solid var(--line); border-bottom-width:2px;
+      border-radius:4px; padding:1px 6px; white-space:nowrap;
+    }
+    .help-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+    .help-table td, .help-table th{ padding:5px 8px; border-bottom:1px solid var(--line-soft); text-align:left; vertical-align:top; }
+    .help-table th{ color:var(--text-faint); font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+    .help-table td:first-child{ white-space:nowrap; width:130px; min-width:130px; max-width:none; text-align:left; }
+    .help-table td.mono{ font-family:var(--mono); color:var(--text); }
+    .help-actions{ display:flex; flex-wrap:wrap; gap:8px; }
+    .help-note{ border-left:3px solid var(--accent); background:var(--bg-elev-2); padding:8px 12px; border-radius:0 6px 6px 0; }
+    .help-note.warn{ border-left-color:var(--bad); }
+    pre.code-block{
+      margin:8px 0 0; max-height:280px; overflow:auto;
+      background:var(--bg); border:1px solid var(--line); border-radius:6px;
+      padding:10px 12px; font-family:var(--mono); font-size:11.5px; line-height:1.5; color:var(--text);
+    }
+    details summary{ cursor:pointer; color:var(--text-dim); font-size:12.5px; }
+
+    /* Column picker */
+    .col-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; }
+    .col-list li{
+      display:flex; align-items:center; gap:10px;
+      padding:6px 8px;
+      border:1px solid var(--line-soft);
+      border-radius:6px;
+      background:var(--bg-elev-2);
+      font-size:13px;
+      cursor:grab;
+      user-select:none;
+    }
+    .col-list li.dragging{ opacity:.4; }
+    .col-list li.drop-before{ box-shadow:inset 0 2px 0 var(--accent); }
+    .col-list li.drop-after{ box-shadow:inset 0 -2px 0 var(--accent); }
+    .col-list li .grip{ color:var(--text-faint); font-family:var(--mono); letter-spacing:-2px; }
+    .col-list li label{ flex:1; display:flex; align-items:center; gap:8px; cursor:pointer; }
+    .col-list li input{ accent-color:var(--accent); cursor:pointer; }
+    .col-list li .mv{
+      background:none; border:1px solid var(--line); color:var(--text-dim);
+      border-radius:4px; width:24px; height:22px; cursor:pointer; font-size:10px; padding:0;
+    }
+    .col-list li .mv:hover{ border-color:var(--accent); color:var(--accent); }
+    .col-list li .mv:disabled{ opacity:.3; cursor:not-allowed; }
+
+    /* Draggable table headers */
+    thead th[draggable="true"]{ cursor:grab; }
+    thead th.dragging{ opacity:.4; }
+    thead th.drop-before{ box-shadow:inset 3px 0 0 var(--accent), 0 1px 0 var(--line); }
+    thead th.drop-after{ box-shadow:inset -3px 0 0 var(--accent), 0 1px 0 var(--line); }
 
     .hidden{ display:none !important; }
 
@@ -735,6 +818,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Export
       </button>
+      <button class="btn" id="aiExportBtn" title="Export whole inventory as compact Markdown for an AI assistant (also copies to clipboard)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        AI export
+      </button>
       <a class="btn" id="labelsLink" href="../index.html#tools" title="Back to Portfolio">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24L4 3a1 1 0 0 0-1 1l.24 5.59a2 2 0 0 0 .59 1.41l9.58 9.58a2 2 0 0 0 2.83 0l4.35-4.35a2 2 0 0 0 0-2.82Z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg>
         Back to Portfolio
@@ -745,7 +832,10 @@
       <button class="icon-btn" id="themeBtn" title="Toggle theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       </button>
-      <button class="icon-btn" id="settingsBtn" title="Connection settings">
+      <button class="icon-btn" id="helpBtn" title="Help — shortcuts, tips &amp; setup guide (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="11"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" title="Settings — connection &amp; columns">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
     </div>
@@ -794,19 +884,8 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
+              <tr id="headerRow">
                 <th><input type="checkbox" id="selectAll"></th>
-                <th data-key="type">Type<span class="arrow"></span></th>
-                <th data-key="value">Value<span class="arrow"></span></th>
-                <th data-key="package">Package<span class="arrow"></span></th>
-                <th data-key="price">Price<span class="arrow"></span></th>
-                <th data-key="quantity">Qty<span class="arrow"></span></th>
-                <th data-key="manufacturer">Mfr<span class="arrow"></span></th>
-                <th data-key="part_no">MPN<span class="arrow"></span></th>
-                <th>Datasheet</th>
-                <th data-key="description">Description<span class="arrow"></span></th>
-                <th data-key="comments">Comments<span class="arrow"></span></th>
-                <th data-key="location">Location<span class="arrow"></span></th>
               </tr>
             </thead>
             <tbody id="tableBody"></tbody>
@@ -908,6 +987,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
             Save
           </button>
+          <button type="button" class="btn" id="duplicateBtn" title="Copy this part into a new record (D)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Duplicate
+          </button>
           <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
         </div>
         <p class="delete-hint">Deleting parts isn't available here — remove rows directly in the Google Sheet if you need to.</p>
@@ -918,24 +1001,336 @@
   <footer class="bench-footer">
     <span id="footerLeft">Not connected to a Google Sheet yet</span>
     <span id="footerValue">Total value: —</span>
-    <span id="footerRight">Double-click a cell to copy it · click the datasheet icon to open it</span>
-    <span class="credit">Inventory Tracker v1.0 / Made by <a href="https://dariusv21.github.io/" target="_blank" rel="noopener">Darius V.</a></span>
+    <span id="footerRight">Press ? for keyboard shortcuts · double-click a cell to copy it</span>
+    <span class="credit">Inventory Tracker v1.2 / Made by <a href="https://dariusv21.github.io/" target="_blank" rel="noopener">Darius V.</a></span>
   </footer>
 </div>
 
 <div id="toastHost"></div>
 
+<div class="modal-overlay hidden" id="helpModal">
+  <div class="modal modal-wide" role="dialog" aria-labelledby="helpTitle">
+    <div class="modal-head">
+      <h3 id="helpTitle">Inventory Tracker — help</h3>
+      <button class="icon-btn" id="helpClose" title="Close (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="help-tabs">
+      <button type="button" data-tab="shortcuts" class="active">Shortcuts &amp; tips</button>
+      <button type="button" data-tab="setup">Setup guide (Google Sheet)</button>
+    </div>
+
+    <div class="help-pane" data-pane="shortcuts">
+      <h4>Keyboard shortcuts</h4>
+      <table class="help-table" id="shortcutTable"></table>
+      <p class="hint" style="margin:0">Shortcuts are ignored while you type in a field — press <kbd>Esc</kbd> to leave it.</p>
+
+      <h4>Tips</h4>
+      <ul>
+        <li><strong>Search</strong> takes several words in any order: <code>10k 0805</code>. Values match in any notation — <code>4k7</code>, <code>4,7k</code>, <code>4700</code> all find <code>4.7k</code>; <code>0.1uF</code> finds <code>100nF</code>.</li>
+        <li><strong>Search links</strong> — <code>Inventory_Tracker.html?q=ATtiny1616</code> opens with that search. The address bar updates as you type, so you can bookmark searches.</li>
+        <li><strong>Double-click</strong> any cell to copy it. Click the datasheet icon to open the PDF.</li>
+        <li><strong>Edits auto-save</strong> 2 s after you stop typing. <kbd>+</kbd>/<kbd>−</kbd> sync instantly and can be undone from the toast or with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</li>
+        <li><strong>Duplicate</strong> (<kbd>D</kbd>) is the quickest way to add variants — 10k → 22k → 47k in the same package.</li>
+        <li><strong>Tick checkboxes</strong> to export, copy or send the selected parts to the Label Generator. The footer total then shows only the selection.</li>
+        <li><strong>Columns</strong> — drag headers to reorder; choose which ones to show in Settings (gear icon).</li>
+        <li><strong>AI export</strong> saves a compact Markdown list and copies it — paste it into an AI chat to get build suggestions from parts you already own.</li>
+        <li><strong>Offline</strong> — the last synced copy loads instantly and stays browsable when the sheet can't be reached. Changes only save when it's back.</li>
+        <li><strong>Deleting</strong> parts is done directly in the Google Sheet (delete the row).</li>
+      </ul>
+    </div>
+
+    <div class="help-pane hidden" data-pane="setup">
+      <p style="margin:0">The inventory lives in <strong>your own Google Sheet</strong>. A small Apps Script turns it into a private web API this page talks to. Takes about 5 minutes, free.</p>
+
+      <h4>1. Create the sheet and add the script</h4>
+      <ol>
+        <li>Create a new Google Sheet — <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>. Name it anything.</li>
+        <li>Open <strong>Extensions → Apps Script</strong>, delete the default code and paste the backend script, then click 💾 Save.
+          <div class="help-actions" style="margin-top:8px">
+            <button type="button" class="btn btn-accent" id="copyScriptBtn">Copy Apps Script</button>
+            <button type="button" class="btn" id="downloadScriptBtn">Download .gs</button>
+          </div>
+          <details id="scriptDetails"><summary>Show the code</summary><pre class="code-block" id="scriptPreview"></pre></details>
+        </li>
+        <li>In the function dropdown pick <code>setupSheet</code> and click <strong>▶ Run</strong>. Google asks for permission: <em>Review permissions → your account → Advanced → Go to project (unsafe) → Allow</em>. The “unsafe” warning appears because the script is your own and unverified — it only touches this spreadsheet.<br>
+          This creates the <code>Inventory</code> tab with all the columns. Optional: run <code>addSampleRows</code> to add 4 example parts.</li>
+      </ol>
+
+      <h4>2. Deploy it as a web app</h4>
+      <ol>
+        <li><strong>Deploy → New deployment</strong> → gear icon → <strong>Web app</strong>.</li>
+        <li><em>Execute as:</em> <strong>Me</strong> · <em>Who has access:</em> <strong>Anyone</strong> → <strong>Deploy</strong>.</li>
+        <li>Copy the <strong>Web app URL</strong> — the full link ending in <code>/exec</code>, not just the deployment ID.</li>
+        <li>Here: click the gear icon → paste the URL → <strong>Save &amp; reload</strong>.</li>
+      </ol>
+      <div class="help-note">After changing the script later: <strong>Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy</strong>. Just saving isn't enough — the URL keeps serving the old version.</div>
+      <div class="help-note warn">Anyone who has the <code>/exec</code> URL can read and edit the inventory. Keep it private — don't commit it to a public repo.</div>
+
+      <h4>Sheet structure</h4>
+      <p style="margin:0">Tab <code>Inventory</code>, row 1 = headers. Column order doesn't matter, headers are case-insensitive (<code>Part No</code> = <code>part_no</code>) and extra columns are ignored.</p>
+      <table class="help-table">
+        <tr><th>Column</th><th>What goes in</th><th>Example</th></tr>
+        <tr><td class="mono">id</td><td>Filled in automatically — leave empty for rows you type in by hand</td><td class="mono">12</td></tr>
+        <tr><td class="mono">type</td><td>Category <em>(required)</em></td><td class="mono">Resistor</td></tr>
+        <tr><td class="mono">value</td><td>Value or part name <em>(required)</em></td><td class="mono">10k</td></tr>
+        <tr><td class="mono">package</td><td>Footprint / case</td><td class="mono">0805</td></tr>
+        <tr><td class="mono">price</td><td>Unit price in €, number</td><td class="mono">0.01</td></tr>
+        <tr><td class="mono">quantity</td><td>Units on hand, number</td><td class="mono">100</td></tr>
+        <tr><td class="mono">manufacturer</td><td>Maker</td><td class="mono">Yageo</td></tr>
+        <tr><td class="mono">part_no</td><td>Manufacturer part number (MPN)</td><td class="mono">RC0805FR-0710KL</td></tr>
+        <tr><td class="mono">datasheet</td><td>Link to the PDF</td><td class="mono">https://…</td></tr>
+        <tr><td class="mono">description</td><td>Short spec</td><td class="mono">1% 1/8W</td></tr>
+        <tr><td class="mono">comments</td><td>Anything else</td><td class="mono">from LCSC order</td></tr>
+        <tr><td class="mono">location</td><td>Where it's stored</td><td class="mono">Drawer A3</td></tr>
+      </table>
+
+      <details>
+        <summary>Prefer to build the sheet by hand?</summary>
+        <div class="help-pane" style="margin-top:10px">
+          <div class="help-actions">
+            <button type="button" class="btn" id="downloadSampleBtn">Download sample CSV</button>
+            <button type="button" class="btn" id="copyHeaderBtn">Copy header row</button>
+          </div>
+          <ul>
+            <li><strong>Sample CSV:</strong> in the sheet, <em>File → Import → Upload</em>, choose <em>Replace current sheet</em> and <strong>untick “Convert text to numbers, dates and formulas”</strong> — otherwise <code>0805</code> becomes <code>805</code>. Rename the tab to <code>Inventory</code>.</li>
+            <li><strong>Header row:</strong> click cell <code>A1</code> of a tab named <code>Inventory</code> and paste — it fills one column per header.</li>
+            <li>You still need the Apps Script (steps 2–3 and deploy). Running <code>setupSheet</code> on an existing sheet is safe: it only adds missing columns, sets text formatting and fills in empty ids.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script type="text/plain" id="appsScriptSource">
+/**
+ * B.E.N.C.H. Inventory Tracker — Google Sheets backend (Google Apps Script)
+ *
+ * SETUP
+ *  1. Create a new Google Sheet (sheets.new).
+ *  2. Extensions > Apps Script. Delete the default code and paste this whole file. Save.
+ *  3. Pick "setupSheet" in the function dropdown and click Run. Approve the permissions
+ *     (Advanced > Go to project > Allow — the script only touches this spreadsheet).
+ *     Optional: run "addSampleRows" to add a few example parts.
+ *  4. Deploy > New deployment > type "Web app". Execute as: Me. Who has access: Anyone.
+ *     Deploy, then copy the Web app URL (ends with /exec).
+ *  5. In the Inventory Tracker: gear icon > paste the URL > Save & reload.
+ *
+ *  After editing this script: Deploy > Manage deployments > Edit > Version: New version > Deploy.
+ *
+ * SHEET STRUCTURE
+ *  Tab "Inventory", row 1 = headers (any order, case-insensitive, extra columns are ignored):
+ *  id, type, value, package, price, quantity, manufacturer, part_no, datasheet,
+ *  description, comments, location
+ *  "id" is filled in automatically — rows you add by hand get an id on the next load.
+ *
+ * API (used by the web page)
+ *  GET  ?action=read                              -> { ok, rows:[{id, type, ...}] }
+ *  POST {action:"create", row:{...}}              -> { ok, id }
+ *  POST {action:"update", row:{id, ...changed}}   -> { ok }
+ *  POST {action:"delete", row:{id}}               -> { ok }
+ */
+
+const SHEET_NAME = "Inventory";
+const COLUMNS = ["id", "type", "value", "package", "price", "quantity", "manufacturer",
+                 "part_no", "datasheet", "description", "comments", "location"];
+const NUMBER_COLUMNS = ["id", "price", "quantity"]; // everything else is stored as plain text (keeps "0805")
+
+const SAMPLE_ROWS = [
+  { type: "Resistor",  value: "10k",        package: "0805",   price: "0.01", quantity: "100", manufacturer: "Yageo",     part_no: "RC0805FR-0710KL", description: "1% 1/8W thick film",   location: "A1" },
+  { type: "Capacitor", value: "100nF",      package: "0603",   price: "0.02", quantity: "200", manufacturer: "Samsung",   part_no: "CL10B104KB8NNNC", description: "X7R 50V MLCC",         location: "C1" },
+  { type: "IC",        value: "ATtiny1616", package: "QFN-20", price: "0.95", quantity: "10",  manufacturer: "Microchip", part_no: "ATTINY1616-MNR",  description: "8-bit AVR, 16KB flash", location: "IC box 1" },
+  { type: "Connector", value: "JST-PH 2p",  package: "THT",    price: "0.05", quantity: "30",  manufacturer: "JST",       part_no: "B2B-PH-K-S",      description: "2-pin 2.0mm header",    location: "Bin C1", comments: "for LiPo leads" },
+];
+
+/* ---------- one-time setup (safe to run again) ---------- */
+function setupSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+
+  let header = getHeader_(sheet);
+  const missing = COLUMNS.filter(c => header.indexOf(c) === -1);
+  if (missing.length) {
+    const start = header.filter(Boolean).length ? header.length + 1 : 1;
+    sheet.getRange(1, start, 1, missing.length).setValues([missing]);
+  }
+  header = getHeader_(sheet);
+  sheet.setFrozenRows(1);
+  sheet.getRange(1, 1, 1, header.length).setFontWeight("bold");
+
+  // Text columns as plain text so values like 0805 or 1N4148 aren't converted to numbers
+  const rows = Math.max(sheet.getMaxRows() - 1, 1);
+  header.forEach((h, i) => {
+    if (h && COLUMNS.indexOf(h) !== -1 && NUMBER_COLUMNS.indexOf(h) === -1) {
+      sheet.getRange(2, i + 1, rows, 1).setNumberFormat("@");
+    }
+  });
+  fillMissingIds_(sheet, header);
+}
+
+/* ---------- optional: example parts ---------- */
+function addSampleRows() {
+  setupSheet();
+  const sheet = getSheet_();
+  const header = getHeader_(sheet);
+  let id = nextId_(sheet, header);
+  SAMPLE_ROWS.forEach(r => sheet.appendRow(toRowArray_(header, Object.assign({}, r, { id: id++ }))));
+}
+
+/* ---------- GET: read whole inventory ---------- */
+function doGet(e) {
+  try {
+    const action = (e && e.parameter && e.parameter.action) || "read";
+    if (action !== "read") return json_({ ok: false, error: "Unsupported GET action: " + action });
+
+    const sheet = getSheet_();
+    let header = getHeader_(sheet);
+    if (header.indexOf("id") === -1) return json_({ ok: false, error: 'No "id" column. Run setupSheet() in the Apps Script editor.' });
+
+    withLock_(() => fillMissingIds_(sheet, header)); // rows typed in by hand get an id
+    const last = sheet.getLastRow();
+    if (last < 2) return json_({ ok: true, rows: [] });
+
+    const data = sheet.getRange(2, 1, last - 1, header.length).getValues();
+    const rows = [];
+    data.forEach(values => {
+      if (isBlank_(values)) return;
+      const obj = {};
+      header.forEach((h, i) => { if (h) obj[h] = values[i] === null || values[i] === undefined ? "" : String(values[i]); });
+      rows.push(obj);
+    });
+    return json_({ ok: true, rows: rows });
+  } catch (err) {
+    return json_({ ok: false, error: String((err && err.message) || err) });
+  }
+}
+
+/* ---------- POST: create / update / delete ---------- */
+function doPost(e) {
+  try {
+    if (!e || !e.postData || !e.postData.contents) return json_({ ok: false, error: "Missing request body" });
+    const body = JSON.parse(e.postData.contents);
+    const row = body.row || {};
+    const sheet = getSheet_();
+    const header = getHeader_(sheet);
+    const idCol = header.indexOf("id");
+    if (idCol === -1) return json_({ ok: false, error: 'No "id" column. Run setupSheet() in the Apps Script editor.' });
+
+    return withLock_(() => {
+      if (body.action === "create") {
+        const id = nextId_(sheet, header);
+        sheet.appendRow(toRowArray_(header, Object.assign({}, row, { id: id })));
+        return json_({ ok: true, id: String(id) });
+      }
+
+      const r = findRow_(sheet, idCol, row.id);
+      if (!r) return json_({ ok: false, error: "Part id " + row.id + " not found in the sheet" });
+
+      if (body.action === "update") {
+        const range = sheet.getRange(r, 1, 1, header.length);
+        const values = range.getValues()[0];
+        Object.keys(row).forEach(k => {
+          const i = header.indexOf(k);
+          if (k !== "id" && i !== -1) values[i] = row[k];
+        });
+        range.setValues([values]);
+        return json_({ ok: true });
+      }
+
+      if (body.action === "delete") {
+        sheet.deleteRow(r);
+        return json_({ ok: true });
+      }
+
+      return json_({ ok: false, error: "Unknown action: " + body.action });
+    });
+  } catch (err) {
+    return json_({ ok: false, error: String((err && err.message) || err) });
+  }
+}
+
+/* ---------- helpers ---------- */
+function getSheet_() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  if (!sheet) throw new Error('Tab "' + SHEET_NAME + '" not found. Run setupSheet() in the Apps Script editor.');
+  return sheet;
+}
+
+function getHeader_(sheet) {
+  const cols = sheet.getLastColumn();
+  if (cols < 1) return [];
+  return sheet.getRange(1, 1, 1, cols).getValues()[0]
+    .map(h => String(h).trim().toLowerCase().replace(/\s+/g, "_"));
+}
+
+function isBlank_(values) {
+  return values.every(v => v === "" || v === null || v === undefined);
+}
+
+function nextId_(sheet, header) {
+  const idCol = header.indexOf("id");
+  const last = sheet.getLastRow();
+  let max = 0;
+  if (last >= 2) {
+    sheet.getRange(2, idCol + 1, last - 1, 1).getValues()
+      .forEach(r => { const n = parseInt(r[0], 10); if (!isNaN(n) && n > max) max = n; });
+  }
+  return max + 1;
+}
+
+function fillMissingIds_(sheet, header) {
+  const idCol = header.indexOf("id");
+  const last = sheet.getLastRow();
+  if (idCol === -1 || last < 2) return;
+  const data = sheet.getRange(2, 1, last - 1, header.length).getValues();
+  if (!data.some(v => v[idCol] === "" && !isBlank_(v))) return;
+  let next = nextId_(sheet, header);
+  const ids = data.map(v => [v[idCol] === "" && !isBlank_(v) ? next++ : v[idCol]]);
+  sheet.getRange(2, idCol + 1, ids.length, 1).setValues(ids);
+}
+
+function findRow_(sheet, idCol, id) {
+  const last = sheet.getLastRow();
+  if (last < 2 || id === undefined || id === null) return 0;
+  const ids = sheet.getRange(2, idCol + 1, last - 1, 1).getValues();
+  for (let i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(id)) return i + 2;
+  return 0;
+}
+
+function toRowArray_(header, obj) {
+  return header.map(h => (h && obj[h] !== undefined && obj[h] !== null) ? obj[h] : "");
+}
+
+function withLock_(fn) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+</script>
+
 <div class="modal-overlay hidden" id="settingsModal">
   <div class="modal">
-    <h3>Connection settings</h3>
+    <h3>Settings</h3>
+    <h4>Connection</h4>
     <p class="hint">
       Paste the deployed Google Apps Script Web App URL below. It's saved in this browser only
       (localStorage) — you can also hardcode it in the script as <code>GOOGLE_SCRIPT_URL</code>.
+      No backend yet? <a href="#" id="openSetupFromSettings">See the setup guide</a>.
     </p>
     <div class="field">
       <label for="scriptUrlInput">Web App URL</label>
       <input id="scriptUrlInput" data-mono placeholder="https://script.google.com/macros/s/.../exec">
     </div>
+    <hr>
+    <h4>Table columns <button class="btn btn-ghost" id="resetColumnsBtn" type="button">Reset</button></h4>
+    <p class="hint">Tick the columns to show. Drag to reorder (or drag the headers in the table directly). Changes apply instantly and are saved in this browser.</p>
+    <ul class="col-list" id="columnList"></ul>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="settingsCancel">Cancel</button>
       <button class="btn btn-accent" id="settingsSave">Save &amp; reload</button>
@@ -958,6 +1353,60 @@ const savedUrl = localStorage.getItem(STORAGE_KEY);
 if (savedUrl) GOOGLE_SCRIPT_URL = savedUrl;
 
 const COLUMNS = ["type","value","package","price","quantity","manufacturer","part_no","datasheet","description","comments","location"];
+
+/* ============================================================
+   TABLE COLUMN DEFINITIONS (visibility + order are user-configurable)
+   ============================================================ */
+const COLUMN_PREFS_KEY = "bench_inventory_columns";
+const DATASHEET_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+const COLUMN_DEFS = [
+  { key:"type",         label:"Type",        sortable:true,  cell:r => `<td class="col-type"><span class="type-chip">${escapeHtml(r.type || "—")}</span></td>` },
+  { key:"value",        label:"Value",       sortable:true,  cell:r => `<td class="col-value">${escapeHtml(r.value || "—")}</td>` },
+  { key:"package",      label:"Package",     sortable:true,  cell:r => `<td class="col-package">${escapeHtml(r.package || "—")}</td>` },
+  { key:"price",        label:"Price",       sortable:true,  cell:r => `<td class="col-price">${formatPrice(r.price)}</td>` },
+  { key:"quantity",     label:"Qty",         sortable:true,  cell:r => { const q = parseFloat(r.quantity); return `<td class="col-qty ${!isNaN(q) && q <= 0 ? "low" : ""}">${escapeHtml(r.quantity || "0")}</td>`; } },
+  { key:"manufacturer", label:"Mfr",         sortable:true,  cell:r => `<td class="col-manufacturer">${escapeHtml(r.manufacturer || "—")}</td>` },
+  { key:"part_no",      label:"MPN",         sortable:true,  cell:r => `<td class="col-mpn">${escapeHtml(r.part_no || "—")}</td>` },
+  { key:"datasheet",    label:"Datasheet",   sortable:false, cell:r => `<td class="col-link">${r.datasheet ? `<a href="${escapeAttr(r.datasheet)}" target="_blank" rel="noopener" title="Open datasheet" onclick="event.stopPropagation()">${DATASHEET_ICON}</a>` : "—"}</td>` },
+  { key:"description",  label:"Description", sortable:true,  cell:r => `<td class="col-desc" title="${escapeAttr(r.description)}">${escapeHtml(r.description || "—")}</td>` },
+  { key:"comments",     label:"Comments",    sortable:true,  cell:r => `<td class="col-comments" title="${escapeAttr(r.comments)}">${escapeHtml(r.comments || "—")}</td>` },
+  { key:"location",     label:"Location",    sortable:true,  cell:r => `<td class="col-location">${escapeHtml(r.location || "—")}</td>` },
+];
+const COLUMN_BY_KEY = Object.fromEntries(COLUMN_DEFS.map(c => [c.key, c]));
+const DEFAULT_COLUMN_ORDER = COLUMN_DEFS.map(c => c.key);
+
+let columnOrder = DEFAULT_COLUMN_ORDER.slice();
+let hiddenColumns = new Set();
+(function loadColumnPrefs(){
+  try {
+    const p = JSON.parse(localStorage.getItem(COLUMN_PREFS_KEY) || "null");
+    if (p && Array.isArray(p.order)){
+      const known = p.order.filter(k => COLUMN_BY_KEY[k]);
+      // append any columns added to the tool since prefs were saved
+      columnOrder = known.concat(DEFAULT_COLUMN_ORDER.filter(k => !known.includes(k)));
+    }
+    if (p && Array.isArray(p.hidden)) hiddenColumns = new Set(p.hidden.filter(k => COLUMN_BY_KEY[k]));
+  } catch (_) {}
+})();
+function saveColumnPrefs(){
+  try { localStorage.setItem(COLUMN_PREFS_KEY, JSON.stringify({ order: columnOrder, hidden: [...hiddenColumns] })); } catch (_) {}
+}
+function visibleColumns(){
+  return columnOrder.filter(k => !hiddenColumns.has(k)).map(k => COLUMN_BY_KEY[k]);
+}
+function moveColumn(key, targetKey, after){
+  if (key === targetKey) return;
+  const order = columnOrder.filter(k => k !== key);
+  let idx = order.indexOf(targetKey);
+  if (idx < 0) return;
+  if (after) idx++;
+  order.splice(idx, 0, key);
+  columnOrder = order;
+  saveColumnPrefs();
+  renderHeader();
+  render();
+  renderColumnList();
+}
 
 /* ============================================================
    STATE
@@ -1016,13 +1465,33 @@ function init(){
   const savedTheme = localStorage.getItem(THEME_KEY);
   if (savedTheme) document.body.setAttribute("data-theme", savedTheme);
 
+  renderHeader();
   bindEvents();
   updateFooter();
+
+  // Search link: Inventory_Tracker.html?q=ATtiny1616
+  const q = new URLSearchParams(location.search).get("q");
+  if (q) searchInput.value = q;
+
+  // Show the last synced copy instantly, then refresh from the sheet
+  const cache = loadCache();
+  if (cache){
+    rows = cache.rows.map(normalizeRow);
+    cacheTime = cache.t;
+    populateFilterOptions();
+    render();
+  }
   loadInventory();
+
+  // First visit without a backend: show the setup guide once
+  let seen = null;
+  try { seen = localStorage.getItem(HELP_SEEN_KEY); } catch (_) {}
+  if (!scriptConfigured() && !seen) openHelp("setup");
 }
 
 function bindEvents(){
-  searchInput.addEventListener("input", () => render());
+  searchInput.addEventListener("input", () => { render(); syncSearchUrl(); });
+  $("#duplicateBtn").addEventListener("click", duplicateRecord);
   $("#refreshBtn").addEventListener("click", () => loadInventory(true));
   $("#themeBtn").addEventListener("click", toggleTheme);
   $("#newRowBtn").addEventListener("click", startNewRecord);
@@ -1033,6 +1502,7 @@ function bindEvents(){
   fValue.addEventListener("input", checkDuplicateWarning);
   fPackage.addEventListener("input", checkDuplicateWarning);
   $("#exportBtn").addEventListener("click", exportCSV);
+  $("#aiExportBtn").addEventListener("click", exportForAI);
   $("#bulkExportBtn").addEventListener("click", bulkExport);
   $("#bulkCopyBtn").addEventListener("click", copySelectedToClipboard);
   $("#sendToLabelsBtn").addEventListener("click", sendSelectedToLabels);
@@ -1047,14 +1517,13 @@ function bindEvents(){
     render();
   });
 
-  document.querySelectorAll("thead th[data-key]").forEach(th => {
-    th.addEventListener("click", () => {
-      const key = th.dataset.key;
-      if (sortKey === key) sortDir *= -1; else { sortKey = key; sortDir = 1; }
-      document.querySelectorAll("thead th .arrow").forEach(a => a.textContent = "");
-      th.querySelector(".arrow").textContent = sortDir === 1 ? "▲" : "▼";
-      render();
-    });
+  bindHeaderEvents();
+  bindColumnListEvents();
+  $("#resetColumnsBtn").addEventListener("click", () => {
+    columnOrder = DEFAULT_COLUMN_ORDER.slice();
+    hiddenColumns.clear();
+    saveColumnPrefs();
+    renderHeader(); render(); renderColumnList();
   });
 
   $("#settingsBtn").addEventListener("click", openSettings);
@@ -1062,9 +1531,182 @@ function bindEvents(){
   $("#settingsSave").addEventListener("click", saveSettings);
   $("#settingsModal").addEventListener("click", (e) => { if (e.target.id === "settingsModal") closeSettings(); });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeSettings(); }
+  document.addEventListener("keydown", handleShortcut);
+  bindHelpEvents();
+}
+
+/* ============================================================
+   KEYBOARD SHORTCUTS
+   ============================================================ */
+const SHORTCUTS = [
+  [["/"], "Focus search"],
+  [["N"], "New part"],
+  [["D"], "Duplicate the selected part"],
+  [["↑", "↓"], "Previous / next part"],
+  [["+", "−"], "Quantity +1 / −1"],
+  [["Ctrl", "S"], "Save"],
+  [["Ctrl", "Z"], "Undo the last quantity change"],
+  [["Esc"], "Clear search · leave a field · close editor or dialog"],
+  [["?"], "Open this help"],
+];
+
+function handleShortcut(e){
+  const t = e.target;
+  const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+  const settingsOpen = !$("#settingsModal").classList.contains("hidden");
+  const editorOpen = !editForm.classList.contains("hidden");
+  const mod = e.ctrlKey || e.metaKey;
+
+  const helpOpen = !$("#helpModal").classList.contains("hidden");
+  if (e.key === "Escape"){
+    if (helpOpen){ closeHelp(); return; }
+    if (settingsOpen){ closeSettings(); return; }
+    if (t === searchInput){
+      if (searchInput.value){ searchInput.value = ""; render(); syncSearchUrl(); }
+      else searchInput.blur();
+      return;
+    }
+    if (typing){ t.blur(); return; }
+    if (editorOpen) closeEditor();
+    return;
+  }
+  if (settingsOpen || helpOpen) return;
+
+  if (mod && !e.altKey && e.key.toLowerCase() === "s"){
+    if (editorOpen){ e.preventDefault(); editForm.requestSubmit(); }
+    return;
+  }
+  if (mod && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "z" && !typing){
+    if (qtyUndo){ e.preventDefault(); undoQuantity(); }
+    return;
+  }
+  if (typing || mod || e.altKey) return;
+
+  switch (e.key){
+    case "/": e.preventDefault(); searchInput.focus(); searchInput.select(); break;
+    case "n": case "N": e.preventDefault(); startNewRecord(); break;
+    case "d": case "D": if (selectedId !== null && !isNewRecord){ e.preventDefault(); duplicateRecord(); } break;
+    case "+": case "=": if (selectedId !== null){ e.preventDefault(); bumpQuantity(1); } break;
+    case "-": case "_": if (selectedId !== null){ e.preventDefault(); bumpQuantity(-1); } break;
+    case "ArrowDown": e.preventDefault(); moveSelection(1); break;
+    case "ArrowUp": e.preventDefault(); moveSelection(-1); break;
+    case "?": e.preventDefault(); openHelp("shortcuts"); break;
+  }
+}
+
+/* ============================================================
+   HELP MODAL — shortcuts, tips, Google Sheet setup guide
+   ============================================================ */
+const HELP_SEEN_KEY = "bench_inventory_help_seen";
+const SHEET_HEADERS = ["id", ...COLUMNS];
+const SAMPLE_ROWS = [
+  { id:1, type:"Resistor",  value:"10k",        package:"0805",   price:"0.01", quantity:"100", manufacturer:"Yageo",     part_no:"RC0805FR-0710KL", description:"1% 1/8W thick film",    location:"A1" },
+  { id:2, type:"Capacitor", value:"100nF",      package:"0603",   price:"0.02", quantity:"200", manufacturer:"Samsung",   part_no:"CL10B104KB8NNNC", description:"X7R 50V MLCC",          location:"C1" },
+  { id:3, type:"IC",        value:"ATtiny1616", package:"QFN-20", price:"0.95", quantity:"10",  manufacturer:"Microchip", part_no:"ATTINY1616-MNR",  description:"8-bit AVR, 16KB flash", location:"IC box 1" },
+  { id:4, type:"Connector", value:"JST-PH 2p",  package:"THT",    price:"0.05", quantity:"30",  manufacturer:"JST",       part_no:"B2B-PH-K-S",      description:"2-pin 2.0mm header",    location:"Bin C1", comments:"for LiPo leads" },
+];
+
+function appsScriptSource(){ return $("#appsScriptSource").textContent.trim() + "\n"; }
+
+function openHelp(tab){
+  const table = $("#shortcutTable");
+  if (!table.children.length){
+    table.innerHTML = SHORTCUTS.map(([keys, what]) =>
+      `<tr><td>${keys.map(k => `<kbd>${escapeHtml(k)}</kbd>`).join(" ")}</td><td>${escapeHtml(what)}</td></tr>`).join("");
+  }
+  showHelpTab(tab || "shortcuts");
+  $("#helpModal").classList.remove("hidden");
+  try { localStorage.setItem(HELP_SEEN_KEY, "1"); } catch (_) {}
+}
+function closeHelp(){ $("#helpModal").classList.add("hidden"); }
+function showHelpTab(tab){
+  document.querySelectorAll(".help-tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".help-pane[data-pane]").forEach(p => p.classList.toggle("hidden", p.dataset.pane !== tab));
+}
+
+function downloadText(text, filename, mime){
+  const url = URL.createObjectURL(new Blob([text], { type: mime + ";charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function bindHelpEvents(){
+  $("#helpBtn").addEventListener("click", () => openHelp("shortcuts"));
+  $("#helpClose").addEventListener("click", closeHelp);
+  $("#helpModal").addEventListener("click", (e) => { if (e.target.id === "helpModal") closeHelp(); });
+  document.querySelectorAll(".help-tabs button").forEach(b => b.addEventListener("click", () => showHelpTab(b.dataset.tab)));
+  $("#openSetupFromSettings").addEventListener("click", (e) => { e.preventDefault(); closeSettings(); openHelp("setup"); });
+
+  $("#scriptDetails").addEventListener("toggle", () => {
+    const pre = $("#scriptPreview");
+    if (!pre.textContent) pre.textContent = appsScriptSource();
   });
+  $("#copyScriptBtn").addEventListener("click", () =>
+    copyText(appsScriptSource()).then(ok => ok && toast("Apps Script copied — paste it into Extensions → Apps Script", "success")));
+  $("#downloadScriptBtn").addEventListener("click", () =>
+    downloadText(appsScriptSource(), "Inventory_AppsScript.gs", "text/plain"));
+  $("#copyHeaderBtn").addEventListener("click", () =>
+    copyText(SHEET_HEADERS.join("\t")).then(ok => ok && toast("Header row copied — paste into cell A1", "success")));
+  $("#downloadSampleBtn").addEventListener("click", () => {
+    const esc = v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+    const csv = [SHEET_HEADERS.join(",")]
+      .concat(SAMPLE_ROWS.map(r => SHEET_HEADERS.map(h => esc(String(r[h] ?? ""))).join(",")))
+      .join("\n") + "\n";
+    downloadText(csv, "inventory_sample.csv", "text/csv");
+  });
+}
+
+function moveSelection(delta){
+  if (!filtered.length) return;
+  let i = filtered.findIndex(r => r.id === selectedId);
+  i = i < 0 ? (delta > 0 ? 0 : filtered.length - 1) : Math.min(filtered.length - 1, Math.max(0, i + delta));
+  const id = filtered[i].id;
+  selectRow(id);
+  const tr = [...tableBody.children].find(el => el.dataset.id === String(id));
+  if (tr) tr.scrollIntoView({ block: "nearest" });
+}
+
+/* ============================================================
+   SEARCH LINKS (?q=...)
+   ============================================================ */
+function syncSearchUrl(){
+  try {
+    const u = new URL(location.href);
+    const v = searchInput.value.trim();
+    if (v) u.searchParams.set("q", v); else u.searchParams.delete("q");
+    history.replaceState(null, "", u);
+  } catch (_) {}
+}
+
+/* ============================================================
+   LOCAL CACHE — instant load + read-only fallback when offline
+   ============================================================ */
+const CACHE_KEY = "bench_inventory_cache";
+let cacheTime = null;
+
+function loadCache(){
+  try {
+    const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+    if (c && c.url === GOOGLE_SCRIPT_URL && Array.isArray(c.rows)) return c;
+  } catch (_) {}
+  return null;
+}
+function saveCache(){
+  if (!scriptConfigured()) return;
+  try {
+    cacheTime = Date.now();
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ url: GOOGLE_SCRIPT_URL, t: cacheTime, rows }));
+  } catch (_) {}
+}
+function timeAgo(t){
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return "just now";
+  if (m < 60) return m + " min ago";
+  const h = Math.round(m / 60);
+  if (h < 48) return h + " h ago";
+  return Math.round(h / 24) + " days ago";
 }
 
 function toggleTheme(){
@@ -1076,7 +1718,7 @@ function toggleTheme(){
 
 function updateFooter(){
   if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.startsWith("PASTE_")){
-    footerLeft.textContent = "Not connected — click the gear icon to set your Web App URL";
+    footerLeft.textContent = "Not connected — see the ⓘ setup guide";
   } else {
     let host = GOOGLE_SCRIPT_URL;
     try { host = new URL(GOOGLE_SCRIPT_URL).hostname; } catch(_) {}
@@ -1089,6 +1731,7 @@ function updateFooter(){
    ============================================================ */
 function openSettings(){
   $("#scriptUrlInput").value = (GOOGLE_SCRIPT_URL || "").startsWith("PASTE_") ? "" : GOOGLE_SCRIPT_URL;
+  renderColumnList();
   $("#settingsModal").classList.remove("hidden");
   setTimeout(() => $("#scriptUrlInput").focus(), 30);
 }
@@ -1127,19 +1770,25 @@ async function loadInventory(manual){
     render();
     return;
   }
-  setStatus("busy", manual ? "Reloading…" : "Loading…");
+  setStatus("busy", cacheTime && !manual ? "Cached · syncing…" : (manual ? "Reloading…" : "Loading…"));
   try {
     const res = await fetch(GOOGLE_SCRIPT_URL + "?action=read", { method: "GET" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     if (!data || data.ok === false) throw new Error((data && data.error) || "Unknown error from script");
     rows = (data.rows || []).map(normalizeRow);
+    saveCache();
     setStatus("live", "Synced");
     toast("Inventory loaded (" + rows.length + " parts)", "success");
   } catch (err){
     console.error(err);
-    setStatus("err", "Load failed");
-    toast("Couldn't load inventory: " + err.message, "error");
+    if (cacheTime && rows.length){
+      setStatus("err", "Offline · cached " + timeAgo(cacheTime));
+      toast("Couldn't reach the sheet — showing cached copy from " + timeAgo(cacheTime) + ". Changes won't save until it's back.", "error");
+    } else {
+      setStatus("err", "Load failed");
+      toast("Couldn't load inventory: " + err.message, "error");
+    }
   }
   populateFilterOptions();
   render();
@@ -1157,6 +1806,7 @@ async function pushRow(row, mode){
     const data = await res.json();
     if (!data || data.ok === false) throw new Error((data && data.error) || "Unknown error from script");
     setStatus("live", "Synced");
+    setTimeout(saveCache, 0); // runs after the caller has updated `rows`
     return data;
   } catch (err){
     console.error(err);
@@ -1201,15 +1851,52 @@ function fillFilterSelect(selectEl, key, currentValue, allLabel){
 /* ============================================================
    SEARCH
    ============================================================ */
+/* Engineering-value parser: "4k7", "4.7k", "4700", "4,7kΩ", "100n", "0.1uF", "10R", "16MHz"
+   -> list of {v, unit} candidates ("m" without a unit could mean milli or mega). */
+const SI_PREFIX = { p:1e-12, n:1e-9, u:1e-6, "µ":1e-6, "μ":1e-6, m:1e-3, k:1e3, K:1e3, M:1e6, G:1e9, r:1, R:1 };
+const UNIT_RE = /^(Ω|ohms?|f|h|v|a|w|hz)?$/i;
+function parseEng(tok){
+  if (!tok || !/^[\d.,]/.test(tok)) return [];
+  let num, pre = "", unit = "";
+  let m = tok.match(/^(\d+)([pnuµμmkKMGrR])(\d+)([a-zA-ZΩ]*)$/);
+  if (m){ num = parseFloat(m[1] + "." + m[3]); pre = m[2]; unit = m[4]; }
+  else {
+    m = tok.match(/^(\d*[.,]?\d+)(meg|[pnuµμmkKMGrR])?([a-zA-ZΩ]*)$/i);
+    if (!m) return [];
+    num = parseFloat(m[1].replace(",", "."));
+    pre = m[2] || ""; unit = m[3] || "";
+    if (/^meg$/i.test(pre)) pre = "M";
+    else if (pre && !SI_PREFIX[pre]) { unit = pre + unit; pre = ""; } // e.g. "10F", "5V"
+  }
+  if (isNaN(num) || !UNIT_RE.test(unit)) return [];
+  unit = unit.toLowerCase();
+  if (unit === "ω" || unit.startsWith("ohm") || pre === "r" || pre === "R") unit = "ohm";
+  const mults = (pre === "m" && (!unit || unit === "ohm")) ? [1e-3, 1e6] : [pre ? SI_PREFIX[pre] : 1];
+  return mults.map(k => ({ v: num * k, unit }));
+}
+const engCache = new Map();
+function rowEngValues(row){
+  const key = row.value || "";
+  if (!engCache.has(key)) engCache.set(key, key.split(/[\s\/;]+/).flatMap(parseEng));
+  return engCache.get(key);
+}
+function engMatch(a, b){
+  if (a.unit && b.unit && a.unit !== b.unit) return false;
+  return Math.abs(a.v - b.v) <= 1e-9 * Math.max(Math.abs(a.v), Math.abs(b.v));
+}
+
 function matchesQuery(row, tokens){
   if (tokens.length === 0) return true;
   const haystack = COLUMNS.map(c => (row[c] || "")).join(" \u0001 ").toLowerCase();
-  return tokens.every(tok => haystack.includes(tok));
+  return tokens.every(tok =>
+    haystack.includes(tok.lc) ||
+    (tok.nums.length > 0 && rowEngValues(row).some(rv => tok.nums.some(tv => engMatch(rv, tv))))
+  );
 }
 
 function getFilteredSorted(){
-  const q = searchInput.value.trim().toLowerCase();
-  const tokens = q.length ? q.split(/\s+/).filter(Boolean) : [];
+  const tokens = searchInput.value.trim().split(/\s+/).filter(Boolean)
+    .map(t => ({ lc: t.toLowerCase(), nums: parseEng(t) }));
   let out = rows.filter(r =>
     matchesQuery(r, tokens) &&
     (!filterType || r.type === filterType) &&
@@ -1231,6 +1918,141 @@ function getFilteredSorted(){
     });
   }
   return out;
+}
+
+/* ============================================================
+   TABLE HEADER (dynamic, sortable, drag-to-reorder)
+   ============================================================ */
+const headerRow = $("#headerRow");
+let dragKey = null;
+
+function renderHeader(){
+  while (headerRow.children.length > 1) headerRow.lastElementChild.remove();
+  visibleColumns().forEach(col => {
+    const th = document.createElement("th");
+    th.dataset.key = col.key;
+    th.draggable = true;
+    th.title = (col.sortable ? "Click to sort · " : "") + "Drag to reorder";
+    const arrow = sortKey === col.key ? (sortDir === 1 ? "▲" : "▼") : "";
+    th.innerHTML = `${escapeHtml(col.label)}<span class="arrow">${arrow}</span>`;
+    headerRow.appendChild(th);
+  });
+}
+
+function clearDropMarks(root){
+  root.querySelectorAll(".drop-before,.drop-after,.dragging").forEach(el => el.classList.remove("drop-before","drop-after","dragging"));
+}
+
+function bindHeaderEvents(){
+  headerRow.addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-key]");
+    if (!th) return;
+    const col = COLUMN_BY_KEY[th.dataset.key];
+    if (!col || !col.sortable) return;
+    if (sortKey === col.key) sortDir *= -1; else { sortKey = col.key; sortDir = 1; }
+    renderHeader();
+    render();
+  });
+  headerRow.addEventListener("dragstart", (e) => {
+    const th = e.target.closest("th[data-key]");
+    if (!th) return;
+    dragKey = th.dataset.key;
+    th.classList.add("dragging");
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", dragKey);
+  });
+  headerRow.addEventListener("dragover", (e) => {
+    const th = e.target.closest("th[data-key]");
+    if (!dragKey || !th) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    headerRow.querySelectorAll(".drop-before,.drop-after").forEach(el => el.classList.remove("drop-before","drop-after"));
+    if (th.dataset.key === dragKey) return;
+    const r = th.getBoundingClientRect();
+    th.classList.add(e.clientX > r.left + r.width / 2 ? "drop-after" : "drop-before");
+  });
+  headerRow.addEventListener("drop", (e) => {
+    const th = e.target.closest("th[data-key]");
+    if (!dragKey || !th) return;
+    e.preventDefault();
+    const r = th.getBoundingClientRect();
+    const key = dragKey;
+    dragKey = null;
+    clearDropMarks(headerRow);
+    moveColumn(key, th.dataset.key, e.clientX > r.left + r.width / 2);
+  });
+  headerRow.addEventListener("dragend", () => { dragKey = null; clearDropMarks(headerRow); });
+}
+
+/* ============================================================
+   COLUMN PICKER (settings modal)
+   ============================================================ */
+const columnList = $("#columnList");
+let listDragKey = null;
+
+function renderColumnList(){
+  columnList.innerHTML = columnOrder.map((k, i) => {
+    const c = COLUMN_BY_KEY[k];
+    return `<li draggable="true" data-key="${k}">
+      <span class="grip">⋮⋮</span>
+      <label><input type="checkbox" ${hiddenColumns.has(k) ? "" : "checked"}> ${escapeHtml(c.label)}</label>
+      <button type="button" class="mv" data-dir="-1" title="Move up" ${i === 0 ? "disabled" : ""}>▲</button>
+      <button type="button" class="mv" data-dir="1" title="Move down" ${i === columnOrder.length - 1 ? "disabled" : ""}>▼</button>
+    </li>`;
+  }).join("");
+}
+
+function bindColumnListEvents(){
+  columnList.addEventListener("change", (e) => {
+    const li = e.target.closest("li[data-key]");
+    if (!li || e.target.type !== "checkbox") return;
+    const key = li.dataset.key;
+    if (e.target.checked) hiddenColumns.delete(key);
+    else {
+      if (columnOrder.length - hiddenColumns.size <= 1){ e.target.checked = true; toast("Keep at least one column visible", "error"); return; }
+      hiddenColumns.add(key);
+      if (sortKey === key){ sortKey = null; sortDir = 1; }
+    }
+    saveColumnPrefs();
+    renderHeader();
+    render();
+  });
+  columnList.addEventListener("click", (e) => {
+    const btn = e.target.closest("button.mv");
+    if (!btn) return;
+    const key = btn.closest("li").dataset.key;
+    const i = columnOrder.indexOf(key);
+    const j = i + Number(btn.dataset.dir);
+    if (j < 0 || j >= columnOrder.length) return;
+    moveColumn(key, columnOrder[j], Number(btn.dataset.dir) > 0);
+  });
+  columnList.addEventListener("dragstart", (e) => {
+    const li = e.target.closest("li[data-key]");
+    if (!li) return;
+    listDragKey = li.dataset.key;
+    li.classList.add("dragging");
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", listDragKey);
+  });
+  columnList.addEventListener("dragover", (e) => {
+    const li = e.target.closest("li[data-key]");
+    if (!listDragKey || !li) return;
+    e.preventDefault();
+    columnList.querySelectorAll(".drop-before,.drop-after").forEach(el => el.classList.remove("drop-before","drop-after"));
+    if (li.dataset.key === listDragKey) return;
+    const r = li.getBoundingClientRect();
+    li.classList.add(e.clientY > r.top + r.height / 2 ? "drop-after" : "drop-before");
+  });
+  columnList.addEventListener("drop", (e) => {
+    const li = e.target.closest("li[data-key]");
+    if (!listDragKey || !li) return;
+    e.preventDefault();
+    const r = li.getBoundingClientRect();
+    const key = listDragKey;
+    listDragKey = null;
+    moveColumn(key, li.dataset.key, e.clientY > r.top + r.height / 2);
+  });
+  columnList.addEventListener("dragend", () => { listDragKey = null; clearDropMarks(columnList); });
 }
 
 /* ============================================================
@@ -1279,24 +2101,10 @@ function render(){
     tr.dataset.id = row.id;
     if (row.id === selectedId) tr.classList.add("selected");
 
-    const qtyNum = parseFloat(row.quantity);
-    const lowStock = !isNaN(qtyNum) && qtyNum <= 0;
     const isChecked = selectedIds.has(row.id);
 
-    tr.innerHTML = `
-      <td><input type="checkbox" class="row-checkbox" ${isChecked ? 'checked' : ''}></td>
-      <td class="col-type"><span class="type-chip">${escapeHtml(row.type || "—")}</span></td>
-      <td class="col-value">${escapeHtml(row.value || "—")}</td>
-      <td class="col-package">${escapeHtml(row.package || "—")}</td>
-      <td class="col-price">${formatPrice(row.price)}</td>
-      <td class="col-qty ${lowStock ? "low" : ""}">${escapeHtml(row.quantity || "0")}</td>
-      <td class="col-manufacturer">${escapeHtml(row.manufacturer || "—")}</td>
-      <td class="col-mpn">${escapeHtml(row.part_no || "—")}</td>
-      <td class="col-link">${row.datasheet ? `<a href="${escapeAttr(row.datasheet)}" target="_blank" rel="noopener" title="Open datasheet" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>` : "—"}</td>
-      <td class="col-desc" title="${escapeAttr(row.description)}">${escapeHtml(row.description || "—")}</td>
-      <td class="col-comments" title="${escapeAttr(row.comments)}">${escapeHtml(row.comments || "—")}</td>
-      <td class="col-location">${escapeHtml(row.location || "—")}</td>
-    `;
+    tr.innerHTML = `<td><input type="checkbox" class="row-checkbox" ${isChecked ? 'checked' : ''}></td>` +
+      visibleColumns().map(c => c.cell(row)).join("");
 
     const checkbox = tr.querySelector('.row-checkbox');
     checkbox.addEventListener('change', (e) => {
@@ -1392,6 +2200,14 @@ function selectRow(id){
   editPill.textContent = "#" + String(id).slice(-6);
   editPill.classList.remove("new");
 
+  fillForm(row);
+  $("#duplicateBtn").classList.remove("hidden");
+  checkDuplicateWarning();
+
+  render();
+}
+
+function fillForm(row){
   fType.value = row.type || "";
   fValue.value = row.value || "";
   fPackage.value = row.package || "";
@@ -1403,10 +2219,18 @@ function selectRow(id){
   fLocation.value = row.location || "";
   fManufacturer.value = row.manufacturer || "";
   fPartNo.value = row.part_no || "";
+}
 
+/* Copy the selected part into a new, unsaved record (qty reset to 0). */
+function duplicateRecord(){
+  if (selectedId === null || isNewRecord) return;
+  const data = readForm();
+  startNewRecord();
+  fillForm({ ...data, quantity: "0" });
+  editPill.textContent = "COPY";
   checkDuplicateWarning();
-
-  render();
+  setTimeout(() => { fValue.focus(); fValue.select(); }, 40);
+  toast("Duplicated — edit the value, then Save", "info");
 }
 
 function startNewRecord(){
@@ -1419,6 +2243,7 @@ function startNewRecord(){
   editPill.classList.add("new");
 
   editForm.reset();
+  $("#duplicateBtn").classList.add("hidden");
   fQty.value = "0";
   dupWarning.classList.add("hidden");
   render();
@@ -1516,6 +2341,11 @@ function triggerAutoSave() {
       }, 2000);
     } finally {
       isAutoSaving = false;
+      // nothing was saved (e.g. editor closed before the timer fired) — don't leave "Saving..." stuck
+      if (autoSaveText.textContent === 'Saving...'){
+        autoSaveDot.className = 'dot';
+        autoSaveText.textContent = 'Auto-save';
+      }
     }
   }, 2000); // 2-second debounce
 }
@@ -1551,6 +2381,7 @@ async function handleSave(e){
       rows.push(created);
       selectedId = newId;
       isNewRecord = false;
+      $("#duplicateBtn").classList.remove("hidden");
       editPill.textContent = "#" + String(newId).slice(-6);
       editPill.classList.remove("new");
       toast("Part added to inventory", "success");
@@ -1595,6 +2426,7 @@ async function bumpQuantity(delta){
   const previousQty = rows[idx].quantity;
   rows[idx].quantity = String(next);
   render();
+  noteQuantityChange(selectedId, previousQty, next);
 
   try {
     await pushRow({ id: selectedId, quantity: String(next) }, "update");
@@ -1602,6 +2434,56 @@ async function bumpQuantity(delta){
   } catch (err){
     rows[idx].quantity = previousQty;
     fQty.value = previousQty;
+    render();
+  }
+}
+
+/* ============================================================
+   UNDO FOR QUANTITY CHANGES
+   A run of +/− clicks on the same part collapses into one undo.
+   ============================================================ */
+let qtyUndo = null; // { id, before, el, timer }
+
+function noteQuantityChange(id, before, after){
+  if (!qtyUndo || qtyUndo.id !== id){
+    dismissUndo();
+    const el = document.createElement("div");
+    el.className = "toast info";
+    el.innerHTML = `<span class="msg"></span><button type="button" class="toast-action">Undo</button>`;
+    el.querySelector("button").addEventListener("click", undoQuantity);
+    $("#toastHost").appendChild(el);
+    qtyUndo = { id, before, el, timer: null };
+  }
+  const row = rows.find(r => r.id === id);
+  const name = row ? [row.value, row.package].filter(Boolean).join(" ") : "Part";
+  qtyUndo.el.querySelector(".msg").textContent = `${name}: qty ${qtyUndo.before || "0"} → ${after}`;
+  clearTimeout(qtyUndo.timer);
+  qtyUndo.timer = setTimeout(dismissUndo, 6000);
+}
+
+function dismissUndo(){
+  if (!qtyUndo) return;
+  clearTimeout(qtyUndo.timer);
+  qtyUndo.el.remove();
+  qtyUndo = null;
+}
+
+async function undoQuantity(){
+  if (!qtyUndo) return;
+  const { id, before } = qtyUndo;
+  dismissUndo();
+  const idx = rows.findIndex(r => r.id === id);
+  if (idx === -1) return;
+  const current = rows[idx].quantity;
+  rows[idx].quantity = before;
+  if (selectedId === id) fQty.value = before;
+  render();
+  try {
+    await pushRow({ id, quantity: before }, "update");
+    toast("Quantity restored to " + (before || "0"), "success");
+  } catch (err){
+    rows[idx].quantity = current;
+    if (selectedId === id) fQty.value = current;
     render();
   }
 }
@@ -1643,6 +2525,70 @@ function exportCSV() {
   URL.revokeObjectURL(url);
   
   toast(`Exported ${dataToExport.length} parts`, "success");
+}
+
+/* ============================================================
+   AI EXPORT — compact Markdown for LLMs
+   Whole inventory, grouped by type, one line per part.
+   Drops IDs, datasheet URLs and out-of-stock parts to save tokens.
+   ============================================================ */
+function buildAIExport() {
+  const clean = v => String(v ?? "").replace(/[\r\n\t]+/g, " ").replace(/\|/g, "/").replace(/\s{2,}/g, " ").trim();
+  const inStock = rows.filter(r => !(parseFloat(r.quantity) <= 0));
+  const outCount = rows.length - inStock.length;
+
+  const groups = {};
+  inStock.forEach(r => {
+    const t = clean(r.type) || "Other";
+    (groups[t] = groups[t] || []).push(r);
+  });
+
+  const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+  const date = new Date().toISOString().split("T")[0];
+  const out = [
+    `# Electronics parts inventory (${date})`,
+    `${inStock.length} part types in stock${outCount ? `, ${outCount} out-of-stock omitted` : ""}.`,
+    `When suggesting parts for a build, prefer parts from this list and say where they are stored.`,
+    `Line format: value | package | qty | manufacturer part_no | location | notes`,
+    ``
+  ];
+
+  Object.keys(groups).sort(collator.compare).forEach(type => {
+    const list = groups[type].sort((a, b) =>
+      collator.compare(clean(a.value), clean(b.value)) || collator.compare(clean(a.package), clean(b.package)));
+    out.push(`## ${type} (${list.length})`);
+    list.forEach(r => {
+      const mpn = [clean(r.manufacturer), clean(r.part_no)].filter(Boolean).join(" ");
+      const notes = [clean(r.description), clean(r.comments)].filter(Boolean).join("; ");
+      const fields = [clean(r.value), clean(r.package), clean(r.quantity) || "0", mpn, clean(r.location), notes];
+      while (fields.length > 3 && !fields[fields.length - 1]) fields.pop();
+      out.push(fields.join(" | "));
+    });
+    out.push("");
+  });
+  return out.join("\n");
+}
+
+async function exportForAI() {
+  if (rows.length === 0) {
+    toast("No data to export", "error");
+    return;
+  }
+  const md = buildAIExport();
+  const blob = new Blob([md], { type: "text/markdown;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `inventory_ai_${new Date().toISOString().split("T")[0]}.md`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+
+  let copied = false;
+  try { await navigator.clipboard.writeText(md); copied = true; } catch (e) {}
+  const kb = (new Blob([md]).size / 1024).toFixed(1);
+  toast(`AI export saved (${kb} KB)${copied ? " and copied to clipboard" : ""}`, "success");
 }
 
 function bulkExport() {
@@ -1721,7 +2667,7 @@ function sendSelectedToLabels(){
 /* ============================================================
    TOASTS
    ============================================================ */
-function toast(msg, kind){
+function toast(msg, kind, ms){
   const host = $("#toastHost");
   const el = document.createElement("div");
   el.className = "toast " + (kind || "info");
@@ -1731,7 +2677,7 @@ function toast(msg, kind){
     el.style.transition = "opacity .3s ease";
     el.style.opacity = "0";
     setTimeout(() => el.remove(), 300);
-  }, 3200);
+  }, ms || 3200);
 }
 
 init();
@@ -1739,4 +2685,4 @@ init();
 </script>
 
 </body>
-</html>
+</html>
